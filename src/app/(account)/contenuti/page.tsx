@@ -1,10 +1,12 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { forbidden, notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getClass, getSubject, kinds } from "@/lib/catalog";
-import { classMaterials } from "@/lib/materials";
+import { classMaterials, mayViewClass } from "@/lib/materials";
 import { MaterialList } from "@/components/Materials";
 
-export const metadata = { title: "Materiali della classe" };
+export const metadata = { title: "Materiali" };
 export default async function Contents({
   searchParams,
 }: PageProps<"/contenuti">) {
@@ -23,8 +25,7 @@ export default async function Contents({
   const schoolClass = getClass(classe);
   const subject = getSubject(materia);
   if (!schoolClass || !subject) notFound();
-  if (user.role === "studente" && schoolClass.number !== user.class_number)
-    forbidden();
+  if (!mayViewClass(user, schoolClass.number)) forbidden();
   const result = await classMaterials(
     schoolClass.number,
     materia,
@@ -32,6 +33,12 @@ export default async function Contents({
   );
   return (
     <>
+      <Link
+        href={`/classi/${classe}/${materia}#${kinds.has(tipo) && tipo !== "altro" ? tipo : "recenti"}`}
+        className="back-to-subject"
+      >
+        <ArrowLeft size={17} /> Torna a {subject.name}
+      </Link>
       <h1>
         Classe {classe} · {subject.name}
       </h1>

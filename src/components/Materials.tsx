@@ -1,3 +1,5 @@
+import { SelectField } from "./SelectField";
+import { Download, CloudUpload, FolderOpen } from "lucide-react";
 import { ClassSelect } from "./AccountForm";
 import { kinds, getSubject, subjects } from "@/lib/catalog";
 import type { Material } from "@/lib/materials";
@@ -17,6 +19,7 @@ export function UploadForm({
       id="carica"
     >
       <h2>
+        <CloudUpload />
         {teacher ? "Pubblica materiale per una classe" : "Carica un tuo lavoro"}
       </h2>
       {typeof error === "string" && (
@@ -30,33 +33,23 @@ export function UploadForm({
         encType="multipart/form-data"
       >
         {teacher && <ClassSelect label="Classe destinataria" />}
-        <label>
-          Materia
-          <select name="materia">
-            {subjects.map((s) => (
-              <option value={s.slug} key={s.slug}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {teacher ? "Sezione" : "Tipo di file"}
-          <select name="tipo">
-            {teacher ? (
-              [...kinds].map(([value, label]) => (
-                <option value={value} key={value}>
-                  {label}
-                </option>
-              ))
-            ) : (
-              <>
-                <option value="download">Compito / documento</option>
-                <option value="galleria">Fotografia</option>
-              </>
-            )}
-          </select>
-        </label>
+        <SelectField
+          name="materia"
+          label="Materia"
+          options={subjects.map((s) => ({ label: s.name, value: s.slug }))}
+        />
+        <SelectField
+          name="tipo"
+          label={teacher ? "Sezione" : "Tipo di file"}
+          options={
+            teacher
+              ? [...kinds].map(([value, label]) => ({ value, label }))
+              : [
+                  { value: "download", label: "Compito / documento" },
+                  { value: "galleria", label: "Fotografia" },
+                ]
+          }
+        />
         <label>
           Descrizione (facoltativa)
           <input name="descrizione" size={45} maxLength={300} />
@@ -75,8 +68,8 @@ export function UploadForm({
             Massimo 25 MB per file. Per la galleria scegli JPG, PNG, GIF o WEBP.
           </small>
         </p>
-        <button>
-          {teacher ? "PUBBLICA PER LA CLASSE" : "CARICA NEL MIO SPAZIO"}
+        <button className="btn">
+          {teacher ? "Pubblica per la classe" : "Carica nel mio spazio"}
         </button>
       </form>
     </section>
@@ -117,7 +110,12 @@ export function MaterialList({
   columns: Column[];
   empty: string;
 }) {
-  if (!rows.length) return <p>{empty}</p>;
+  if (!rows.length)
+    return (
+      <p className="empty">
+        <FolderOpen /> {empty}
+      </p>
+    );
   return (
     <div className="table-scroll">
       <table className="materials">
@@ -135,10 +133,14 @@ export function MaterialList({
           {rows.map((row) => (
             <tr key={row.id}>
               {columns.map((key) => (
-                <td key={key}>{value(row, key)}</td>
+                <td key={key} data-label={labels[key]}>
+                  {value(row, key)}
+                </td>
               ))}
               <td>
-                <a href={`/file/${row.id}`}>Scarica</a>
+                <a href={`/file/${row.id}`}>
+                  <Download size={17} /> Scarica
+                </a>
               </td>
             </tr>
           ))}

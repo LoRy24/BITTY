@@ -9,17 +9,20 @@ import {
   sameSecret,
   startSession,
   type User,
+  usernamePattern,
+  minimumPasswordLength,
 } from "@/lib/auth";
 import { field, formError } from "@/lib/form";
 import { getClass } from "@/lib/catalog";
 
 type AccountMode = "register" | "setup-maestra" | "crea-maestra";
-const usernamePattern = /^[A-Za-z0-9_.-]{3,24}$/;
 
 export async function login(form: FormData) {
   const username = field(form, "username").trim();
   const password = field(form, "password");
-  const { rows } = await db.query<User & { password_hash: string }>(
+  const { rows } = await db.query<
+    Pick<User, "id" | "role"> & { password_hash: string }
+  >(
     "SELECT id, username, role, class_number, password_hash FROM users WHERE lower(username) = lower($1)",
     [username],
   );
@@ -37,6 +40,7 @@ export async function createAccount(mode: AccountMode, form: FormData) {
     throw new Error("Operazione non valida");
   const page = "/" + mode;
   const isStudent = mode === "register";
+  const role = isStudent ? "studente" : "maestra";
   if (mode === "crea-maestra") await requireUser("maestra");
   if (
     mode === "setup-maestra" &&
@@ -53,13 +57,13 @@ export async function createAccount(mode: AccountMode, form: FormData) {
       page,
       "Usa un nome utente di 3–24 lettere, numeri, punti, trattini o underscore.",
     );
-  if (password.length < (isStudent ? 10 : 12))
+  if (password.length < minimumPasswordLength(role))
     formError(page, "La password è troppo corta.");
   if (isStudent && !schoolClass)
     formError(page, "Seleziona una classe da 1 a 5.");
   const hash = await hashPassword(password);
   const client = await db.connect();
-  let user: User;
+  let user: Pick<User, "id" | "role">;
   try {
     await client.query("BEGIN");
     if (mode === "setup-maestra") {
@@ -71,15 +75,10 @@ export async function createAccount(mode: AccountMode, form: FormData) {
       if (teachers.rowCount)
         formError(page, "La prima configurazione è già completata.");
     }
-    const result = await client.query<User>(
+    const result = await client.query<Pick<User, "id" | "role">>(
       `INSERT INTO users(username,password_hash,role,class_number) VALUES ($1,$2,$3,$4)
        RETURNING id,username,role,class_number`,
-      [
-        username,
-        hash,
-        isStudent ? "studente" : "maestra",
-        isStudent ? schoolClass?.number : null,
-      ],
+      [username, hash, role, isStudent ? schoolClass?.number : null],
     );
     user = result.rows[0];
     await client.query("COMMIT");

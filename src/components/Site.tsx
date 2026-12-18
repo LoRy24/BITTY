@@ -1,7 +1,18 @@
+import bitty from "../../public/immagini/bitty.png";
+import { currentUser, areaFor } from "@/lib/auth";
+import { ProfileMenu } from "./ProfileMenu";
+import { Web } from "./BittyWeb";
+import { Navigation, ThemePicker } from "./Navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
-import { MapPin, type LucideIcon } from "lucide-react";
+import { Fragment, type ReactNode, type CSSProperties } from "react";
+import {
+  ArrowLeft,
+  ChevronRight,
+  House,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
 
 export function Mascot({
   size,
@@ -12,7 +23,7 @@ export function Mascot({
 }) {
   return (
     <Image
-      src="/immagini/bitty.png"
+      src={bitty}
       width={size}
       height={size}
       alt="Bitty"
@@ -21,47 +32,64 @@ export function Mascot({
   );
 }
 
-const navigation = [
-  ["/", "Home"],
-  ["/scuola", "Scuola"],
-  ["/maestre", "Maestre"],
-  ["/login", "Accedi"],
-  ["/register", "Registrati"],
-];
-
-export function Header({ home = false }: { home?: boolean }) {
+export async function Header() {
+  const user = await currentUser();
   return (
-    <header className={home ? "topbar" : "inner-header"}>
-      <Link href="/" className="brand">
-        <Mascot size={home ? 68 : 76} />
-        <span>
+    <header className="topbar">
+      <div className="wrap header-content">
+        <Link href="/" className="brand" aria-label="BITTY, pagina iniziale">
+          <Mascot size={66} />
           <strong>BITTY</strong>
-          <small>IL RAGNETTO DELLA CONOSCENZA</small>
-        </span>
-      </Link>
-      <nav
-        aria-label="Navigazione principale"
-        className={home ? "mainnav" : "inner-nav"}
-      >
-        {navigation.map(([href, label]) => (
-          <Link key={href} href={href}>
-            {label.toUpperCase()}
-          </Link>
-        ))}
-      </nav>
+        </Link>
+        <Navigation />
+        <div className="actions">
+          <ThemePicker />
+          {user ? (
+            <ProfileMenu
+              area={areaFor(user.role)}
+              profile={{
+                name: user.display_name ?? "",
+                username: user.username,
+                avatarId: user.avatar_id,
+              }}
+            />
+          ) : (
+            <>
+              <Link className="login-link" href="/login">
+                <UserRound size={18} /> Accedi
+              </Link>
+              <Link className="btn small" href="/register">
+                Registrati
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
     </header>
   );
 }
 
-export function Footer({ home = false }: { home?: boolean }) {
+export function Footer() {
   return (
-    <footer className={home ? "home-footer" : "inner-footer"}>
-      <b>BITTY</b> · Ogni filo collega una nuova scoperta.
-      <br />
-      {home && <br />}
-      <small>Portale scolastico · La rete della conoscenza</small>
+    <footer className="footer">
+      <div className="wrap">
+        <Link className="brand" href="/">
+          <Mascot size={48} />
+          <strong>BITTY</strong>
+        </Link>
+        <span>Ogni filo collega una nuova scoperta.</span>
+        <nav aria-label="Piè di pagina">
+          <Link href="/scuola">Scuola</Link>
+          <Link href="/maestre">Maestre</Link>
+          <Link href="/account">La mia area</Link>
+        </nav>
+      </div>
     </footer>
   );
+}
+
+export function tint(color: string) {
+  return { "--tint": color } as CSSProperties;
 }
 
 type Crumb = { label: string; href?: string };
@@ -74,14 +102,17 @@ export function SchoolPage({
 }) {
   return (
     <>
-      <Header />
-      <main className="page-wrap">
+      <main className="page-wrap wrap">
         <nav className="crumbs" aria-label="Percorso">
-          <MapPin size={14} /> <Link href="/">Home</Link>
+          <Link href="/">
+            <House size={16} />
+            Home
+          </Link>
           {crumbs.map(({ label, href }) => (
             <Fragment key={label}>
               {" "}
-              › {href ? <Link href={href}>{label}</Link> : label}
+              <ChevronRight size={14} />{" "}
+              {href ? <Link href={href}>{label}</Link> : label}
             </Fragment>
           ))}
         </nav>
@@ -97,7 +128,6 @@ export function Banner({
   title,
   text,
   color,
-  ink = "#493675",
   icon: Icon,
   size = 125,
 }: {
@@ -105,20 +135,22 @@ export function Banner({
   title: string;
   text: string;
   color: string;
-  ink?: string;
   icon?: LucideIcon;
   size?: number;
 }) {
   return (
-    <header className="banner" style={{ backgroundColor: color }}>
+    <header className="banner" style={tint(color)}>
       <div>
-        <small style={{ color: ink }}>{eyebrow}</small>
-        <h1 style={{ color: ink }}>
+        <small>{eyebrow}</small>
+        <h1>
           {Icon && <Icon />} {title}
         </h1>
         {text}
       </div>
-      <Mascot size={size} />
+      <div className="banner-art" aria-hidden="true">
+        <Web />
+        <Mascot size={size} />
+      </div>
     </header>
   );
 }
@@ -133,7 +165,7 @@ export function Bar({
   id?: string;
 }) {
   return (
-    <h2 className="bar" id={id} style={{ backgroundColor: color }}>
+    <h2 className="bar" id={id} style={tint(color)}>
       {children}
     </h2>
   );
@@ -142,7 +174,9 @@ export function Bar({
 export function BackHome() {
   return (
     <p className="back">
-      <Link href="/">← Torna alla HOME</Link>
+      <Link href="/">
+        <ArrowLeft size={18} /> Torna alla home
+      </Link>
     </p>
   );
 }

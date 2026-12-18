@@ -78,9 +78,7 @@ export const sections = [
     color: "#F8DDE5",
     bar: "#66508F",
     heading: "Galleria fotografica",
-    title: "Le fotografie delle nostre attività",
-    text: "Qui saranno raccolte le immagini, gli album e i ricordi dei progetti svolti in classe.",
-    action: "Apri la galleria fotografica",
+    empty: "Nessuna foto pubblicata per questa materia.",
   },
   {
     id: "download",
@@ -89,9 +87,7 @@ export const sections = [
     color: "#DCE9FA",
     bar: "#456C9B",
     heading: "Materiali da scaricare",
-    title: "Archivio dei materiali didattici",
-    text: "Qui saranno elencati PDF, schede, presentazioni e documenti condivisi.",
-    action: "Apri i materiali da scaricare",
+    empty: "Nessun documento pubblicato per questa materia.",
   },
   {
     id: "recenti",
@@ -100,9 +96,7 @@ export const sections = [
     color: "#DDF0E4",
     bar: "#36866F",
     heading: "Caricamenti recenti",
-    title: "Le ultime novità di questa materia",
-    text: "I nuovi contenuti appariranno qui, ordinati dal più recente.",
-    action: "Visualizza tutti i caricamenti recenti",
+    empty: "Nessun caricamento per questa materia.",
   },
 ];
 export const kinds = new Map([

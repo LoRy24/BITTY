@@ -10,7 +10,7 @@ export default async function StudentArea({
   const { rows } = await myMaterials(user);
   return (
     <>
-      <h1>Il mio spazio · {user.username}</h1>
+      <h1>Il mio spazio · {user.display_name ?? user.username}</h1>
       <p>
         Classe {user.class_number} · Qui trovi soltanto i file caricati dal tuo
         account.

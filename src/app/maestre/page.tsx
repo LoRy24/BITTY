@@ -37,11 +37,10 @@ export default function TeachersInfo() {
     <SchoolPage crumbs={[{ label: "Maestre" }]}>
       <Banner
         eyebrow="SPAZIO DI LAVORO"
-        title="MAESTRE"
+        title="Maestre"
         text="Uno spazio pensato per organizzare e condividere il lavoro didattico."
         icon={Apple}
         color="#F8DDEB"
-        ink="#874360"
         size={130}
       />
       <Bar color="#A34D75">Strumenti e aree di lavoro</Bar>
@@ -54,32 +53,34 @@ export default function TeachersInfo() {
           </div>
         ))}
       </div>
-      <div className="panel center">
-        <h2>
-          <Link href="/area-maestre">
-            <Upload /> ACCEDI ALL&apos;AREA MAESTRE
+      <div className="teacher-access">
+        <div className="panel center">
+          <h2>
+            <Link href="/area-maestre">
+              <Upload /> Accedi all&apos;area maestre
+            </Link>
+          </h2>
+          <p>
+            Carica fotografie e documenti nelle classi e materie corrispondenti.
+          </p>
+        </div>
+        <div className="panel center">
+          <b>Prima configurazione</b>
+          <br />
+          Se questo è il primo avvio di BITTY, crea l&apos;account responsabile
+          delle insegnanti.
+          <br />
+          <Link href="/setup-maestra">
+            <b>Crea il primo account maestra</b>
           </Link>
-        </h2>
-        <p>
-          Carica fotografie e documenti nelle classi e materie corrispondenti.
-        </p>
-      </div>
-      <div className="panel center">
-        <b>Prima configurazione</b>
-        <br />
-        Se questo è il primo avvio di BITTY, crea l&apos;account responsabile
-        delle insegnanti.
-        <br />
-        <Link href="/setup-maestra">
-          <b>CREA IL PRIMO ACCOUNT MAESTRA</b>
-        </Link>
-        <br />
-        <br />
-        Se hai già un account,{" "}
-        <Link href="/login">
-          <b>accedi all&apos;area maestre</b>
-        </Link>
-        .
+          <br />
+          <br />
+          Se hai già un account,{" "}
+          <Link href="/login">
+            <b>accedi all&apos;area maestre</b>
+          </Link>
+          .
+        </div>
       </div>
       <BackHome />
     </SchoolPage>

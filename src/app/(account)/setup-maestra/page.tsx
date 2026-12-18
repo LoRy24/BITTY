@@ -1,6 +1,6 @@
 import { AccountForm } from "@/components/AccountForm";
 import { hasTeacher } from "@/lib/auth";
-export const metadata = { title: "Prima configurazione" };
+export const metadata = { title: "Configurazione" };
 
 export default async function Page({
   searchParams,

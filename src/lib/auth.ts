@@ -7,6 +7,8 @@ import { db } from "./db";
 
 export type Role = "studente" | "maestra";
 export type User = {
+  display_name: string | null;
+  avatar_id: string | null;
   id: number;
   username: string;
   role: Role;
@@ -29,13 +31,23 @@ export async function hashPassword(
   return salt + ":" + key.toString("hex");
 }
 
-export const currentUser = cache(async (): Promise<User | null> => {
+export const usernamePattern = /^[A-Za-z0-9_.-]{3,24}$/;
+export function minimumPasswordLength(role: Role) {
+  return role === "maestra" ? 12 : 10;
+}
+
+export async function sessionHash() {
   const token = (await cookies()).get(cookieName)?.value;
-  if (!token) return null;
+  return token ? digest(token).toString("hex") : null;
+}
+
+export const currentUser = cache(async (): Promise<User | null> => {
+  const hash = await sessionHash();
+  if (!hash) return null;
   const { rows } = await db.query<User>(
-    `SELECT u.id, u.username, u.role, u.class_number FROM users u
+    `SELECT u.id, u.username, u.display_name, u.avatar_id, u.role, u.class_number FROM users u
      JOIN sessions s ON s.user_id = u.id WHERE s.token_hash = $1 AND s.expires_at > now()`,
-    [digest(token).toString("hex")],
+    [hash],
   );
   return rows[0] ?? null;
 });
@@ -47,7 +59,7 @@ export async function requireUser(role?: Role) {
   return user;
 }
 
-export async function startSession(user: User) {
+export async function startSession(user: Pick<User, "id" | "role">) {
   const token = randomBytes(32).toString("hex");
   await db.query("DELETE FROM sessions WHERE expires_at <= now()");
   await db.query(

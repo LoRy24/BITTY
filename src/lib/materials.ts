@@ -19,15 +19,21 @@ export function myMaterials(user: User) {
     [user.id],
   );
 }
+export function mayViewClass(user: User, schoolClass: number) {
+  return user.role === "maestra" || user.class_number === schoolClass;
+}
+
 export function classMaterials(
   schoolClass: number,
   subject: string,
   kind: string | null,
+  limit: number | null = null,
 ) {
   return db.query<Material>(
-    `SELECT * FROM materials WHERE owner_id IS NULL AND class_number = $1 AND subject = $2
-     AND ($3::text IS NULL OR kind = $3) ORDER BY id DESC`,
-    [schoolClass, subject, kind],
+    `SELECT * FROM materials
+     WHERE owner_id IS NULL AND class_number = $1 AND subject = $2
+     AND ($3::text IS NULL OR kind = $3) ORDER BY id DESC LIMIT $4`,
+    [schoolClass, subject, kind, limit],
   );
 }
 export async function teacherMaterials() {
@@ -43,8 +49,7 @@ export async function teacherMaterials() {
 
 // Lo stesso URL di download può essere aperto direttamente, senza passare dagli elenchi.
 export function mayDownload(user: User, material: Material) {
-  if (user.role === "maestra") return true;
   return material.owner_id === null
-    ? user.class_number === material.class_number
-    : user.id === material.owner_id;
+    ? mayViewClass(user, material.class_number)
+    : user.role === "maestra" || user.id === material.owner_id;
 }

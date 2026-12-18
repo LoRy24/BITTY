@@ -7,6 +7,7 @@ const config: NextConfig = {
   serverExternalPackages: ["pg"],
   experimental: {
     authInterrupts: true,
+    serverActions: { bodySizeLimit: "6mb" },
   },
   async redirects() {
     return [

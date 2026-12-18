@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Network, Lightbulb } from "lucide-react";
-import { Banner, Bar, SchoolPage } from "@/components/Site";
+import { Banner, Bar, tint, SchoolPage } from "@/components/Site";
 import { classes, getClass, subjects } from "@/lib/catalog";
 
 type Props = PageProps<"/classi/[classe]">;
@@ -20,7 +20,7 @@ export default async function ClassPage({ params }: Props) {
     <SchoolPage crumbs={[{ label: `Classe ${classe}` }]}>
       <Banner
         eyebrow="LA TUA CLASSE · IL TUO SPAZIO"
-        title={`CLASSE ${classe}`}
+        title={`Classe ${classe}`}
         text="Scegli una materia dalla ragnatela qui sotto."
         color={item.color}
       />
@@ -32,11 +32,11 @@ export default async function ClassPage({ params }: Props) {
           <Link
             key={slug}
             href={`/classi/${classe}/${slug}`}
-            style={{ backgroundColor: color }}
+            style={tint(color)}
           >
             <Icon size={24} />
             <br />
-            {name.toUpperCase()}
+            {name}
           </Link>
         ))}
       </nav>

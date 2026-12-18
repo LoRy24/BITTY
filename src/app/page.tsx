@@ -1,124 +1,170 @@
 import Link from "next/link";
-import { Apple, BookOpen, Compass, Sparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  BookOpen,
+  Compass,
+  GraduationCap,
+  School,
+  Sparkles,
+  UserRoundPlus,
+} from "lucide-react";
 import { classes } from "@/lib/catalog";
-import { Header, Footer, Mascot } from "@/components/Site";
+import { Footer, Mascot } from "@/components/Site";
+import { BittyWeb } from "@/components/BittyWeb";
 
 const steps = [
   {
     icon: Compass,
-    title: "01 · SCEGLI LA CLASSE",
+    title: "Scegli la classe",
     text: "Apri la sezione della tua classe e scopri il suo mondo.",
   },
   {
     icon: BookOpen,
-    title: "02 · ENTRA IN UNA MATERIA",
+    title: "Entra in una materia",
     text: "Ogni materia ha uno spazio dedicato a fotografie, documenti e attività.",
   },
   {
     icon: Sparkles,
-    title: "03 · PARTECIPA E CONDIVIDI",
+    title: "Partecipa e condividi",
     text: "Accedi al tuo spazio personale per caricare i tuoi lavori e ritrovarli quando vuoi.",
   },
 ];
 
+function Rays() {
+  return (
+    <svg
+      viewBox="0 0 38 44"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="5"
+      aria-hidden="true"
+    >
+      <path d="M29 12L19 3M22 23L4 20M26 34L14 40" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="bitty-home">
-      <Header home />
+    <>
       <main>
         <section className="hero">
-          <div>
-            <span className="eyebrow">
-              ✦ UN MONDO DI IDEE, IN UN&apos;UNICA RETE ✦
-            </span>
-            <h1>
-              Impara.
-              <br />
-              <em>Esplora.</em> Condividi.
-            </h1>
-            <p>
-              Ogni filo porta a una nuova scoperta. Entra nella tua classe,
-              trova le materie, esplora i progetti e condividi i tuoi lavori con
-              la comunità scolastica.
-            </p>
-            <div className="hero-actions">
-              <a className="btn" href="#rete">
-                ESPLORA LA RAGNATELA ↓
-              </a>
-              <Link className="btn secondary" href="/register">
-                CREA IL TUO SPAZIO
-              </Link>
+          <div className="wrap hero-inner">
+            <div className="hero-copy">
+              <span className="eyebrow">
+                <Sparkles size={20} /> La rete della conoscenza
+              </span>
+              <h1>
+                Impara. Esplora.
+                <br />
+                <em>
+                  Condividi.
+                  <svg
+                    viewBox="0 0 310 23"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 16Q134 -6 302 11Q312 14 303 18Q145 8 7 22Q-3 23 4 16"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </em>
+              </h1>
+              <p>
+                Ogni filo porta a una nuova scoperta. Entra nella tua classe,
+                esplora le materie e condividi i tuoi lavori con la comunità
+                scolastica.
+              </p>
+              <div className="hero-actions">
+                <a className="btn" href="#rete">
+                  Esplora la rete <ArrowDown size={20} />
+                </a>
+                <Link className="btn secondary" href="/register">
+                  <UserRoundPlus size={19} /> Crea il tuo spazio
+                </Link>
+              </div>
             </div>
+            <BittyWeb />
           </div>
-          <div className="hero-art">
-            <div className="halo" />
-            <Mascot size={235} preload />
-          </div>
+          <svg
+            className="wave"
+            viewBox="0 0 1440 74"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 36Q200 87 470 43T970 39T1440 16V75H0Z"
+              fill="currentColor"
+            />
+          </svg>
         </section>
-        <div className="section-head" id="rete">
-          <div>
-            <h2>La rete della conoscenza</h2>
-            <p>Sette porte. Infinite cose da scoprire.</p>
-          </div>
-        </div>
-        <section className="web-stage">
-          <div className="web-title">
-            <span>SEGUI I FILI DELLA CURIOSITÀ</span>
-            <strong>DA DOVE VUOI COMINCIARE?</strong>
-          </div>
+        <section className="wrap portals" id="rete">
+          <h2 className="section-title">
+            <Rays />
+            Scegli la tua classe
+            <Rays />
+          </h2>
           <div className="portal-grid">
-            {classes.map((item) => (
+            {classes.map(({ number, theme, intro }) => (
               <Link
-                key={item.number}
-                className={`portal-card ${item.theme}`}
-                href={`/classi/${item.number}`}
+                key={number}
+                href={`/classi/${number}`}
+                className={`portal-card ${theme}`}
               >
-                <span className="num">0{item.number}</span>
-                <strong>CLASSE {item.number}</strong>
-                <small>{item.intro} · Entra →</small>
+                <span className="number" aria-hidden="true">
+                  {number}
+                </span>
+                <strong>Classe {number}</strong>
+                <small>{intro}</small>
+                <span className="go">
+                  <ArrowRight size={20} />
+                </span>
               </Link>
             ))}
-            <Link className="portal-card teal" href="/scuola">
-              <span className="num">✧</span>
-              <strong>LA SCUOLA</strong>
-              <small>Notizie, attività e progetti · Scopri →</small>
-            </Link>
-            <Link className="portal-card wide" href="/maestre">
-              <strong>
-                <Apple /> SPAZIO MAESTRE
-              </strong>
-              <small>
-                Area dedicata alle insegnanti · Accedi agli strumenti di lavoro
-                →
-              </small>
-            </Link>
           </div>
-          <div className="web-mascot">
-            <Mascot size={72} />
-            <span>
-              <b>Il consiglio di Bitty</b>
-              <br />
-              Non esistono strade sbagliate quando si è curiosi!
-            </span>
+          <div className="more-links">
+            <Link href="/scuola">
+              <School />
+              <div>
+                <strong>La scuola</strong>
+                <small>Notizie, attività e progetti</small>
+              </div>
+              <ArrowRight />
+            </Link>
+            <Link href="/maestre">
+              <GraduationCap />
+              <div>
+                <strong>Spazio maestre</strong>
+                <small>Accedi agli strumenti di lavoro</small>
+              </div>
+              <ArrowRight />
+            </Link>
           </div>
         </section>
-        <div className="section-head">
-          <div>
-            <h2>Come funziona BITTY</h2>
-            <p>Un piccolo viaggio, in tre semplici passi.</p>
+        <section className="wrap steps">
+          <h2 className="section-title">Come funziona BITTY</h2>
+          <div className="feature-grid">
+            {steps.map(({ icon: Icon, title, text }) => (
+              <div key={title}>
+                <Icon />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
           </div>
-        </div>
-        <div className="feature-grid">
-          {steps.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="feature">
-              <Icon />
-              <b>{title}</b>
-              <p>{text}</p>
+          <aside className="tip">
+            <Mascot size={82} />
+            <div>
+              <b>Il consiglio di Bitty</b>
+              <p>Non esistono strade sbagliate quando si è curiosi!</p>
             </div>
-          ))}
-        </div>
+          </aside>
+        </section>
       </main>
-      <Footer home />
-    </div>
+      <Footer />
+    </>
   );
 }

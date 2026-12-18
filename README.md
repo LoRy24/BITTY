@@ -1,6 +1,6 @@
 # BITTY · La rete della conoscenza
 
-Portale della scuola primaria realizzato con Next.js App Router e TypeScript. La home, le cinque classi, le cinquanta pagine materia e le sezioni Scuola e Maestre vengono generate durante la build. Le aree personali controllano la sessione sul server a ogni richiesta. I vecchi indirizzi HTML reindirizzano alle pagine corrispondenti.
+Portale della scuola primaria realizzato con Next.js App Router e TypeScript. La barra di navigazione legge la sessione sul server e mostra il profilo attivo anche sulle pagine pubbliche. Le aree personali controllano la sessione sul server a ogni richiesta. I vecchi indirizzi HTML reindirizzano alle pagine corrispondenti.
 
 ## Avvio in sviluppo
 
@@ -25,6 +25,12 @@ docker compose -f compose.dev.yaml down
 1. Apri [Prima configurazione](http://localhost:3000/setup-maestra). Inserisci il valore di `SETUP_TOKEN` dal file `.env`, un nome utente e una password di almeno 12 caratteri.
 2. Dall’area maestre puoi creare altre insegnanti, pubblicare materiali per classe e materia e consultare i lavori personali degli studenti. La prima configurazione si chiude appena esiste una maestra.
 3. Gli studenti si registrano su [/register](http://localhost:3000/register) scegliendo la classe e una password di almeno 10 caratteri. Ogni studente ritrova i propri lavori nell’area personale e i materiali condivisi attraverso la pagina della materia.
+
+### Impostazioni personali
+
+Dal menu del profilo si accede a `/impostazioni`, alla propria area e al logout. Il nome è facoltativo. Lo username serve per accedere e rimane univoco anche cambiando maiuscole e minuscole. Dopo il cambio password le altre sessioni vengono chiuse.
+
+Le foto del profilo (JPG, PNG o WebP fino a 5 MB) vengono ritagliate al centro, ridimensionate a 256 × 256 pixel e conservate nel bucket privato. L’endpoint `/api/avatar` serve la foto dell’account autenticato.
 
 ## Servizi e persistenza
 
@@ -57,7 +63,7 @@ Riferimenti ufficiali per il deploy e i trigger Git. [Docker Compose in Coolify]
 
 - `src/app/` contiene pagine, layout, azioni degli account e route HTTP. Le pagine riservate sono raggruppate in `(account)/`.
 - `src/components/` contiene testata, navigazione, moduli e tabelle condivise.
-- `src/lib/catalog.ts` definisce classi, materie, colori e sezioni. `globals.css` contiene lo stile della home e `interior.css` quello delle pagine interne.
+- `src/lib/catalog.ts` definisce classi, materie, colori e sezioni. `globals.css` contiene i colori dei due temi e gli stili condivisi, `home.css` la home e la ragnatela, `interior.css` le pagine interne. Il selettore in `Navigation.tsx` segue il tema del sistema e salva le preferenze nel browser. Le animazioni rispettano `prefers-reduced-motion`.
 - `src/lib/auth.ts` gestisce password con scrypt, cookie HttpOnly e sessioni con scadenza. `materials.ts`, `upload.ts` e `storage.ts` gestiscono permessi sui file, limiti di caricamento e accesso al bucket.
 - `public/immagini/` conserva gli asset grafici del sito originale.
 

@@ -1,5 +1,5 @@
 import { Camera, Folder, Megaphone, PartyPopper, School } from "lucide-react";
-import { BackHome, Banner, Bar, SchoolPage } from "@/components/Site";
+import { BackHome, Banner, Bar, tint, SchoolPage } from "@/components/Site";
 
 export const metadata = { title: "Scuola" };
 const areas = [
@@ -41,19 +41,18 @@ export default function SchoolInfo() {
     <SchoolPage crumbs={[{ label: "Scuola" }]}>
       <Banner
         eyebrow="LA NOSTRA COMUNITÀ"
-        title="SCUOLA"
+        title="Scuola"
         text="Un unico spazio per condividere la vita della scuola."
         icon={School}
         color="#DDF0E4"
-        ink="#28664F"
         size={130}
       />
       <nav className="tile-grid">
         {areas.map(({ id, icon: Icon, label, color }) => (
-          <a key={id} href={"#" + id} style={{ backgroundColor: color }}>
+          <a key={id} href={"#" + id} style={tint(color)}>
             <Icon />
             <br />
-            {label.toUpperCase()}
+            {label}
           </a>
         ))}
       </nav>
