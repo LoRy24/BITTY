@@ -1,0 +1,271 @@
+/* Pagine interne: colori, proporzioni e spaziature del portale originale. */
+.lucide {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.16em;
+  stroke-width: 1.65;
+}
+.inner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 5%;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(110deg, #292348, #51417f 52%, #315f70);
+  box-shadow: 0 8px 28px #2c224e33;
+  font-family: Arial, sans-serif;
+}
+.inner-header .brand {
+  gap: 22px;
+}
+.inner-header .brand img {
+  width: 76px;
+  height: 76px;
+}
+.inner-header .brand strong {
+  font-size: 32px;
+  letter-spacing: normal;
+}
+.inner-header .brand small {
+  font-size: 13px;
+  letter-spacing: normal;
+}
+.inner-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 13px;
+}
+.inner-nav > * + * {
+  padding-left: 0.75rem;
+  border-left: 1px solid #dfd6ed;
+}
+.inner-nav a,
+.inner-nav button {
+  color: white;
+  font-weight: bold;
+}
+.inner-nav a:hover,
+.inner-nav button:hover {
+  color: #ffd1e5;
+}
+.inner-nav button {
+  font: inherit;
+  font-weight: bold;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.page-wrap,
+.inner-footer {
+  width: min(1120px, 94%);
+  margin: 0 auto;
+}
+.crumbs {
+  margin: 20px 0;
+  color: #77718d;
+  font:
+    13px Arial,
+    sans-serif;
+}
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 5% 18px 20px;
+  margin-bottom: 18px;
+  font-family: Arial, sans-serif;
+}
+.banner h1 {
+  margin: 0;
+  font-size: 32px;
+}
+.banner small {
+  font-weight: bold;
+}
+.banner img {
+  max-width: 26%;
+}
+.banner,
+.panel,
+.bar,
+.inner-footer {
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #392b5b12;
+}
+.bar {
+  padding: 9px;
+  margin: 0;
+  color: white;
+  text-transform: uppercase;
+  font:
+    bold 18px Arial,
+    sans-serif;
+}
+.panel {
+  background: white;
+  padding: 16px;
+}
+.panel p:last-child {
+  margin-bottom: 0;
+}
+.panel p a {
+  font-size: inherit;
+}
+.page-wrap section + section {
+  margin-top: 18px;
+}
+.page-wrap section .panel p {
+  font-size: 13px;
+}
+.center,
+.back,
+.inner-footer {
+  text-align: center;
+}
+.back {
+  margin: 24px auto 36px;
+}
+.inner-footer {
+  background: #493675;
+  color: white;
+  padding: 14px;
+  margin-bottom: 24px;
+  font:
+    13px Arial,
+    sans-serif;
+}
+.inner-footer small {
+  color: #dccff5;
+}
+.tile-grid,
+.teacher-tools {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 5px;
+  padding: 5px;
+  margin-bottom: 18px;
+}
+.tile-grid a {
+  text-align: center;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 9px 5px;
+}
+.tile-grid.subjects {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(5, 1fr);
+  font:
+    bold 13px Arial,
+    sans-serif;
+  margin-bottom: 0;
+}
+.subjects svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+}
+.teacher-tools {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+}
+.teacher-tools .panel {
+  border-radius: 10px;
+  padding: 12px;
+}
+.account-wrap {
+  width: min(1120px, 94%);
+  margin: 24px auto;
+}
+.auth-form {
+  width: min(75%, 900px);
+  margin: auto;
+  padding: 18px;
+  background: #fff;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin: 1em 0;
+}
+label input,
+label select {
+  display: block;
+  max-width: 100%;
+  margin-top: 3px;
+  font-weight: normal;
+}
+.upload {
+  background: #ede5fa;
+}
+.upload.teacher {
+  background: #fce8f0;
+}
+.alert {
+  color: #8e2648;
+  font-weight: bold;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.materials {
+  width: 100%;
+  border-spacing: 1px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #d8cdeb;
+}
+.materials td,
+.materials th {
+  padding: 8px;
+  text-align: left;
+}
+.materials th {
+  background: #eae2f7;
+}
+.materials td {
+  background: white;
+  overflow-wrap: anywhere;
+}
+.muted {
+  color: #817197;
+}
+@media (max-width: 760px) {
+  .inner-header {
+    flex-direction: column;
+    padding: 15px;
+    text-align: center;
+  }
+  .inner-nav,
+  .mainnav {
+    justify-content: center;
+  }
+  .tile-grid.subjects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tile-grid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+  .auth-form {
+    width: 100%;
+  }
+  .banner h1 {
+    font-size: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-art img {
+    animation: none;
+  }
+}

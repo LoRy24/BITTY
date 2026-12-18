@@ -1,0 +1,28 @@
+name: bitty-dev
+services:
+  app:
+    extends:
+      file: compose.yaml
+      service: app
+    build:
+      target: development
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./db:/app/db
+      - ./next.config.ts:/app/next.config.ts
+      - ./tsconfig.json:/app/tsconfig.json
+  db:
+    extends:
+      file: compose.yaml
+      service: db
+  storage:
+    extends:
+      file: compose.yaml
+      service: storage
+
+volumes:
+  database:
+  objects:

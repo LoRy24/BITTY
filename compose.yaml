@@ -1,0 +1,57 @@
+services:
+  app:
+    build:
+      context: .
+      target: production
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      PGHOST: db
+      PGUSER: bitty
+      PGDATABASE: bitty
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Imposta POSTGRES_PASSWORD}
+      S3_ENDPOINT: http://storage:8333
+      S3_BUCKET: bitty
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?Imposta S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?Imposta S3_SECRET_KEY}
+      SETUP_TOKEN: ${SETUP_TOKEN:?Imposta SETUP_TOKEN}
+    depends_on:
+      db:
+        condition: service_healthy
+      storage:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      start_period: 60s
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bitty
+      POSTGRES_DB: bitty
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Imposta POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bitty -d bitty"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  storage:
+    image: chrislusf/seaweedfs:4.58
+    command: ["mini", "-dir=/data", "-ip=storage", "-ip.bind=0.0.0.0"]
+    restart: unless-stopped
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?Imposta S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?Imposta S3_SECRET_KEY}
+      S3_BUCKET: bitty
+    volumes:
+      - objects:/data
+
+volumes:
+  database:
+  objects:

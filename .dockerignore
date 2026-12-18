@@ -1,0 +1,13 @@
+*
+!package*.json
+!tsconfig.json
+!next-env.d.ts
+!next.config.ts
+!src/
+!src/**
+!public/
+!public/**
+!scripts/
+!scripts/migrate.mjs
+!db/
+!db/**
